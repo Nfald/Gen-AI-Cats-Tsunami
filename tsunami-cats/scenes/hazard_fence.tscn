@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ldvtk64evpte"]
+
+[ext_resource type="Script" uid="uid://bkiw50vvt24cj" path="res://scripts/hazard_type.gd" id="1_hazard"]
+[ext_resource type="Texture2D" uid="uid://bxewjf3r7hw8y" path="res://assets/objects/hazard_fence_01.png" id="2_sprite"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(40, 18.666668)
+
+[node name="HazardFence" type="Area2D" unique_id=100000001]
+z_index = 10
+collision_layer = 32
+script = ExtResource("1_hazard")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=100000002]
+z_index = 1
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=100000003]
+z_index = -2
+position = Vector2(3.0000005, 25.000002)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_hazard")

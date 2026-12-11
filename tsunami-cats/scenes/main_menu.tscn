@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cvj4kl1c2efiy"]
+
+[ext_resource type="Script" uid="uid://v771f0058nwk" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://bf2yj5rgmpub8" path="res://assets/ui/main menu_background.png" id="2_bg"]
+[ext_resource type="Script" uid="uid://ce0qjwo3h2qiq" path="res://scripts/music_loop.gd" id="2_music"]
+[ext_resource type="Texture2D" uid="uid://c0lj5shyween8" path="res://assets/ui/main menu_button.png" id="3_btn"]
+[ext_resource type="AudioStream" uid="uid://bapathhw6ajha" path="res://assets/music/main menu.mp3" id="3_stream"]
+[ext_resource type="FontFile" uid="uid://b70itg0k7nlfr" path="res://assets/font/Chubby.ttf" id="4_font"]
+
+[node name="MainMenu" type="Control" unique_id=281572352]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="TextureRect" parent="." unique_id=287628127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1870621279]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 74.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="VBoxContainer" parent="Center" unique_id=1321463419]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="PlayButton" type="Button" parent="Center/Panel" unique_id=1806663569]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 0.02)
+offset_transform_scale = Vector2(0.775, 0.775)
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 65
+text = "Play"
+icon = ExtResource("3_btn")
+flat = true
+icon_alignment = 1
+
+[node name="QuitButton" type="Button" parent="Center/Panel" unique_id=1475479215]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.775, 0.775)
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 65
+text = "Quit"
+icon = ExtResource("3_btn")
+flat = true
+icon_alignment = 1
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=888888888]
+stream = ExtResource("3_stream")
+script = ExtResource("2_music")

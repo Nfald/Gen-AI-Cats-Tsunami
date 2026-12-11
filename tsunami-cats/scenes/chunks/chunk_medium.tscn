@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://blkbdgbp23qq5"]
+
+[ext_resource type="Script" uid="uid://b8ywhjrsnp1ct" path="res://scripts/chunk.gd" id="1_chunk"]
+[ext_resource type="PackedScene" uid="uid://cn2th4rh428ai" path="res://scenes/kibble.tscn" id="2_kibble"]
+[ext_resource type="PackedScene" path="res://scenes/kibble_bowl.tscn" id="3_bowl"]
+[ext_resource type="PackedScene" uid="uid://duyr7cn4eb45v" path="res://scenes/hazard.tscn" id="4_hazard"]
+[ext_resource type="Texture2D" uid="uid://d3tju166h1rt0" path="res://assets/environment/Plaform.png" id="5_platform"]
+[ext_resource type="PackedScene" path="res://scenes/kibble_group.tscn" id="6_kibble_group"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1444.4443, 80)
+
+[node name="ChunkMedium" type="Node2D" unique_id=262440720]
+script = ExtResource("1_chunk")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1486039045]
+position = Vector2(500, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1450023104]
+z_index = 1
+scale = Vector2(1.6, 0.6)
+texture = ExtResource("5_platform")
+region_rect = Rect2(0, 0, 643.4169, 572)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=361475193]
+position = Vector2(173.50006, 20)
+scale = Vector2(0.945, 0.945)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Kibble1" parent="." unique_id=566732946 instance=ExtResource("2_kibble")]
+position = Vector2(201, -64)
+
+[node name="KibbleBowl" parent="." unique_id=1153512299 instance=ExtResource("3_bowl")]
+position = Vector2(500, -64)
+
+[node name="KibbleGroup" parent="." unique_id=970288660 instance=ExtResource("6_kibble_group")]
+position = Vector2(500, -64)
+
+[node name="Hazard" parent="." unique_id=698181740 instance=ExtResource("4_hazard")]
+z_index = 2
+position = Vector2(862, -81)

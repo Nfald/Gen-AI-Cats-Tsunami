@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://be2ra7wnh1xgx"]
+
+[ext_resource type="Script" uid="uid://dily0ljg088c8" path="res://scripts/chunk_spawner.gd" id="1_spawner"]
+[ext_resource type="PackedScene" uid="uid://b2ig0eujpa6ul" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://dra8x2wqikrre" path="res://scripts/follow_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" uid="uid://dfais6nnjrguo" path="res://scenes/chunks/chunk_short.tscn" id="4_short"]
+[ext_resource type="PackedScene" path="res://scenes/chunks/chunk_medium.tscn" id="5_medium"]
+[ext_resource type="PackedScene" uid="uid://c5s5rcysfulvn" path="res://scenes/chunks/chunk_long.tscn" id="6_long"]
+[ext_resource type="PackedScene" uid="uid://b30xnlevrcv81" path="res://scenes/hud.tscn" id="7_hud"]
+[ext_resource type="Script" uid="uid://ccpjl0oqpghk8" path="res://scripts/horde.gd" id="8_horde"]
+[ext_resource type="PackedScene" path="res://scenes/result_panel.tscn" id="9_result"]
+
+[node name="Main" type="Node2D" unique_id=1260539825]
+
+[node name="Horde" type="Node2D" parent="." unique_id=805759894 node_paths=PackedStringArray("player")]
+script = ExtResource("8_horde")
+player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=970655779 instance=ExtResource("2_player")]
+position = Vector2(302, 724)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=730660268 node_paths=PackedStringArray("target")]
+position = Vector2(620, 540)
+script = ExtResource("3_camera")
+target = NodePath("../Player")
+
+[node name="ChunkSpawner" type="Node2D" parent="." unique_id=504566335 node_paths=PackedStringArray("player")]
+position = Vector2(0, 1000)
+script = ExtResource("1_spawner")
+player = NodePath("../Player")
+easy_chunks = Array[PackedScene]([ExtResource("4_short")])
+medium_chunks = Array[PackedScene]([ExtResource("5_medium")])
+hard_chunks = Array[PackedScene]([ExtResource("6_long")])
+medium_unlock_distance = 1000.0
+hard_unlock_distance = 6000.0
+
+[node name="HUD" parent="." unique_id=531955399 instance=ExtResource("7_hud")]
+
+[node name="ResultPanel" parent="." unique_id=1398781320 instance=ExtResource("9_result")]

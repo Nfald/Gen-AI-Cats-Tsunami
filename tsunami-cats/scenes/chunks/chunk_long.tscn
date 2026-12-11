@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c5s5rcysfulvn"]
+
+[ext_resource type="Script" uid="uid://b8ywhjrsnp1ct" path="res://scripts/chunk.gd" id="1_chunk"]
+[ext_resource type="PackedScene" uid="uid://bse4kvvdasj4y" path="res://scenes/human.tscn" id="2_human"]
+[ext_resource type="PackedScene" uid="uid://duyr7cn4eb45v" path="res://scenes/hazard.tscn" id="3_hazard"]
+[ext_resource type="Texture2D" uid="uid://d3tju166h1rt0" path="res://assets/environment/Plaform.png" id="4_platform"]
+[ext_resource type="PackedScene" path="res://scenes/kibble_group.tscn" id="5_kibble_group"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1626.875, 80)
+
+[node name="ChunkLong" type="Node2D" unique_id=1259350996]
+script = ExtResource("1_chunk")
+chunk_width = 1400.0
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1187405718]
+position = Vector2(700, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=699483108]
+z_index = 1
+rotation = -2.7153903e-05
+scale = Vector2(1.6, 0.6)
+texture = ExtResource("4_platform")
+region_enabled = true
+region_rect = Rect2(41.457336, 0, 982.54266, 572)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=2014493768]
+position = Vector2(-13.5625, 20)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Human1" parent="." unique_id=1788974676 instance=ExtResource("2_human")]
+z_index = 0
+position = Vector2(1062, -53)
+
+[node name="HumanRunner" parent="." unique_id=2110161059 instance=ExtResource("2_human")]
+z_index = 0
+position = Vector2(650, -55)
+runs_away = true
+
+[node name="KibbleGroup" parent="." unique_id=1360196505 instance=ExtResource("5_kibble_group")]
+position = Vector2(400, -64)
+
+[node name="Hazard" parent="." unique_id=85908934 instance=ExtResource("3_hazard")]
+z_index = 2
+position = Vector2(1250, -81)
+
+[node name="Hazard" parent="Hazard" unique_id=1740232400 instance=ExtResource("3_hazard")]
+z_index = 2
+position = Vector2(136, 0)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bse4kvvdasj4y"]
+
+[ext_resource type="Script" uid="uid://b1kjht041p2j0" path="res://scripts/human.gd" id="1_human"]
+[ext_resource type="Texture2D" uid="uid://b164a2hh0gplg" path="res://assets/humans/human_adult_idle_01.png" id="2_sprite"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_human"]
+size = Vector2(40, 79.5)
+
+[node name="Human" type="Area2D" unique_id=688657743]
+z_index = 10
+collision_layer = 8
+script = ExtResource("1_human")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=598540617]
+z_index = 1
+position = Vector2(-5, -72.335)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1522884330]
+z_index = 1
+position = Vector2(-6, -11.25)
+shape = SubResource("RectangleShape2D_human")

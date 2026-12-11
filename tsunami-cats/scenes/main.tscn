@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://be2ra7wnh1xgx"]
+
+[ext_resource type="Script" uid="uid://dily0ljg088c8" path="res://scripts/chunk_spawner.gd" id="1_spawner"]
+[ext_resource type="PackedScene" uid="uid://b2ig0eujpa6ul" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://dra8x2wqikrre" path="res://scripts/follow_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" uid="uid://dfais6nnjrguo" path="res://scenes/chunks/chunk_short.tscn" id="4_short"]
+[ext_resource type="PackedScene" uid="uid://blkbdgbp23qq5" path="res://scenes/chunks/chunk_medium.tscn" id="5_medium"]
+[ext_resource type="PackedScene" uid="uid://c5s5rcysfulvn" path="res://scenes/chunks/chunk_long.tscn" id="6_long"]
+[ext_resource type="PackedScene" uid="uid://b30xnlevrcv81" path="res://scenes/hud.tscn" id="7_hud"]
+[ext_resource type="Script" uid="uid://ccpjl0oqpghk8" path="res://scripts/horde.gd" id="8_horde"]
+[ext_resource type="PackedScene" path="res://scenes/result_panel.tscn" id="9_result"]
+[ext_resource type="Texture2D" uid="uid://ymouqd1tg3hq" path="res://assets/environment/Background.png" id="10_bg"]
+[ext_resource type="PackedScene" uid="uid://chunkha0ard01" path="res://scenes/chunks/chunk_hazard.tscn" id="10_hazard"]
+[ext_resource type="AudioStream" uid="uid://dtb2g8xpcxuml" path="res://assets/music/music_gameplay.mp3" id="11_music"]
+[ext_resource type="Script" uid="uid://ce0qjwo3h2qiq" path="res://scripts/music_loop.gd" id="12_music"]
+
+[node name="Main" type="Node2D" unique_id=1260539825]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=596729854]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=67225014]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=280005109]
+position = Vector2(2035, 540)
+texture = ExtResource("10_bg")
+region_enabled = true
+region_rect = Rect2(1322.1011, 0, 4158.7793, 1080)
+
+[node name="Horde" type="Node2D" parent="." unique_id=805759894 node_paths=PackedStringArray("player")]
+z_index = 10
+script = ExtResource("8_horde")
+player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=970655779 instance=ExtResource("2_player")]
+position = Vector2(302, 724)
+jump_velocity = -800.0
+
+[node name="Camera" type="Camera2D" parent="." unique_id=730660268 node_paths=PackedStringArray("target")]
+position = Vector2(620, 540)
+script = ExtResource("3_camera")
+target = NodePath("../Player")
+
+[node name="ChunkSpawner" type="Node2D" parent="." unique_id=504566335 node_paths=PackedStringArray("player")]
+position = Vector2(-90, 1000)
+script = ExtResource("1_spawner")
+player = NodePath("../Player")
+easy_chunks = Array[PackedScene]([ExtResource("4_short")])
+medium_chunks = Array[PackedScene]([ExtResource("5_medium")])
+hard_chunks = Array[PackedScene]([ExtResource("6_long"), ExtResource("10_hazard")])
+medium_unlock_distance = 1000.0
+
+[node name="HUD" parent="." unique_id=531955399 instance=ExtResource("7_hud")]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=999999999]
+stream = ExtResource("11_music")
+volume_db = -2.5
+script = ExtResource("12_music")
+
+[node name="ResultPanel" parent="." unique_id=1398781320 instance=ExtResource("9_result")]

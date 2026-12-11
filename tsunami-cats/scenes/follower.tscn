@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://kl3pmdqnswnn"]
+
+[ext_resource type="Script" uid="uid://bqq446xti6rt4" path="res://scripts/follower.gd" id="1_follower"]
+[ext_resource type="SpriteFrames" uid="uid://bdod1k0y3agao" path="res://assets/characters/cat_frames.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_follower"]
+radius = 20.0
+
+[node name="Follower" type="Area2D" unique_id=1028159938]
+z_index = 10
+collision_mask = 32
+script = ExtResource("1_follower")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1028159939]
+position = Vector2(1, -36)
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("2_frames")
+animation = &"run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1028159940]
+position = Vector2(0, -23.835)
+scale = Vector2(1.76, 1.76)
+shape = SubResource("CircleShape2D_follower")

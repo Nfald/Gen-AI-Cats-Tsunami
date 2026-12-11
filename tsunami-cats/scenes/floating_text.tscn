@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://floattxt001"]
+
+[ext_resource type="Script" uid="uid://d33rolbdguk04" path="res://scripts/floating_text.gd" id="1_ft"]
+[ext_resource type="FontFile" path="res://assets/font/Chubby.ttf" id="2_font"]
+
+[node name="FloatingText" type="Node2D" unique_id=1628495121]
+script = ExtResource("1_ft")
+
+[node name="Label" type="Label" parent="." unique_id=2064253191]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3.065, 3.065)
+offset_transform_visual_only = false
+theme_override_fonts/font = ExtResource("2_font")
+text = "+1"
+horizontal_alignment = 1

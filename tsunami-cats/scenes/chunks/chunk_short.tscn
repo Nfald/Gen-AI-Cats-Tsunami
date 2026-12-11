@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dfais6nnjrguo"]
+
+[ext_resource type="Script" uid="uid://b8ywhjrsnp1ct" path="res://scripts/chunk.gd" id="1_chunk"]
+[ext_resource type="Texture2D" uid="uid://d3tju166h1rt0" path="res://assets/environment/Plaform.png" id="2_platform"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(833, 75.5)
+
+[node name="ChunkShort" type="Node2D" unique_id=428720103]
+script = ExtResource("1_chunk")
+chunk_width = 800.0
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=627569981]
+position = Vector2(400, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=271893081]
+z_index = 1
+scale = Vector2(1.6, 0.6)
+texture = ExtResource("2_platform")
+region_enabled = true
+region_rect = Rect2(170.98492, 0, 793.89386, 572)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1565156781]
+position = Vector2(-15.5, 20)
+shape = SubResource("RectangleShape2D_floor")

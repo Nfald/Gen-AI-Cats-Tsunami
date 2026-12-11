@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ctuh0ytq4jr7c"]
+
+[ext_resource type="Script" uid="uid://dd0eiyua5e5i7" path="res://scripts/kibble.gd" id="1_kibble"]
+[ext_resource type="Texture2D" uid="uid://dlg6vyr6qp6lg" path="res://assets/objects/kibble_group.png" id="2_sprite"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kibble"]
+size = Vector2(48, 32)
+
+[node name="KibbleGroup" type="Area2D" unique_id=1036640050]
+collision_layer = 4
+script = ExtResource("1_kibble")
+value = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1036640051]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_sprite")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=999999998]
+amount = 12
+lifetime = 0.6
+emission_shape = 1
+emission_sphere_radius = 24.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.9, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1194756835]
+shape = SubResource("RectangleShape2D_kibble")

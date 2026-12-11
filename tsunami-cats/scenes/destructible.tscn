@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dykrggksnprw1"]
+
+[ext_resource type="Script" uid="uid://e14s2hkkxhrj" path="res://scripts/destructible.gd" id="1_destructible"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop"]
+size = Vector2(48, 48)
+
+[node name="Destructible" type="Area2D" unique_id=1156100849]
+collision_layer = 16
+script = ExtResource("1_destructible")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=319765490]
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+color = Color(0.45, 0.3, 0.18, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1906893476]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop")

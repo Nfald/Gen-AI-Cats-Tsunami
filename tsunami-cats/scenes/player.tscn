@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b2ig0eujpa6ul"]
+
+[ext_resource type="Script" uid="uid://b2sh87fqr40mf" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" uid="uid://bdod1k0y3agao" path="res://assets/characters/cat_frames.tres" id="2_frames"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t72c0"]
+radius = 9.267519
+height = 55.018875
+
+[node name="Player" type="CharacterBody2D" unique_id=1498194038]
+z_index = 100
+collision_mask = 2
+script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1948053688]
+position = Vector2(0, 10)
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("2_frames")
+animation = &"run"
+autoplay = "run"
+frame = 3
+frame_progress = 0.43547264
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1144520413]
+position = Vector2(-2.2737368e-13, 50)
+rotation = 1.5707964
+scale = Vector2(1.855, 1.855)
+shape = SubResource("CapsuleShape2D_t72c0")
+
+[node name="InvulnerabilityTimer" type="Timer" parent="." unique_id=188179150]
+one_shot = true

@@ -1,0 +1,66 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bdod1k0y3agao"]
+
+[ext_resource type="Texture2D" uid="uid://2l6qdeupb2e8" path="res://assets/characters/cat_idle_01.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://bd0tc2q7c72wc" path="res://assets/characters/cat_run_01.png" id="2_run1"]
+[ext_resource type="Texture2D" uid="uid://bugq01c6pt0vh" path="res://assets/characters/cat_run_02.png" id="3_run2"]
+[ext_resource type="Texture2D" uid="uid://cbfpc2un1g7f5" path="res://assets/characters/cat_run_03.png" id="4_run3"]
+[ext_resource type="Texture2D" uid="uid://c5h3ywrc1mxef" path="res://assets/characters/cat_run_04.png" id="5_run4"]
+[ext_resource type="Texture2D" uid="uid://c50xfumy3d286" path="res://assets/characters/cat_run_05.png" id="6_run5"]
+[ext_resource type="Texture2D" uid="uid://cnx3kcuwkwo3" path="res://assets/characters/cat_jump_01.png" id="7_jump1"]
+[ext_resource type="Texture2D" uid="uid://bgu8pbt1q6toa" path="res://assets/characters/cat_jump_02.png" id="8_jump2"]
+[ext_resource type="Texture2D" uid="uid://bum3lwwmm7jg8" path="res://assets/characters/cat_gameover_01.png" id="9_over1"]
+[ext_resource type="Texture2D" uid="uid://6lelorpwlbxu" path="res://assets/characters/cat_gameover_02.png" id="10_over2"]
+
+[resource]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_over1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_over2")
+}],
+"loop": 0,
+"name": &"game_over",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_jump1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jump2")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": ExtResource("2_run1")
+}, {
+"duration": 1.5,
+"texture": ExtResource("3_run2")
+}, {
+"duration": 1.5,
+"texture": ExtResource("4_run3")
+}, {
+"duration": 1.5,
+"texture": ExtResource("5_run4")
+}, {
+"duration": 1.5,
+"texture": ExtResource("6_run5")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]

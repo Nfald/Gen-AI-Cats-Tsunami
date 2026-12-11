@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://b30xnlevrcv81"]
+
+[ext_resource type="Script" uid="uid://b2ofndbck4cvp" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://y78ujru5qmin" path="res://assets/ui/btn_pause.png" id="2_pause"]
+[ext_resource type="Texture2D" uid="uid://davtf3on4ocsy" path="res://assets/ui/icon_kibble.png" id="3_kibble"]
+[ext_resource type="Texture2D" uid="uid://dblrb3siaqw2l" path="res://assets/ui/icon_cat.png" id="4_cat"]
+[ext_resource type="Texture2D" uid="uid://dh6ph7qqwd1h7" path="res://assets/ui/icon_distance.png" id="5_distance"]
+[ext_resource type="FontFile" uid="uid://b70itg0k7nlfr" path="res://assets/font/Chubby.ttf" id="6_font"]
+[ext_resource type="Texture2D" uid="uid://bsb8nn7histgi" path="res://assets/ui/pause menu.png" id="7_pausemenu"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1353821167]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="." unique_id=623140877]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SafeArea" type="MarginContainer" parent="Root" unique_id=913128610]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Layout" type="Control" parent="Root/SafeArea" unique_id=1638212775]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Stats" type="VBoxContainer" parent="Root/SafeArea/Layout" unique_id=1490821583]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 320.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="KibbleRow" type="HBoxContainer" parent="Root/SafeArea/Layout/Stats" unique_id=200000001]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="KibbleIcon" type="TextureRect" parent="Root/SafeArea/Layout/Stats/KibbleRow" unique_id=200000002]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("3_kibble")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KibbleLabel" type="Label" parent="Root/SafeArea/Layout/Stats/KibbleRow" unique_id=1865868438]
+unique_name_in_owner = true
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(24.815, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.34, 0)
+offset_transform_scale = Vector2(1.525, 1.525)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+text = "0"
+
+[node name="CatsRow" type="HBoxContainer" parent="Root/SafeArea/Layout/Stats" unique_id=200000003]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CatsIcon" type="TextureRect" parent="Root/SafeArea/Layout/Stats/CatsRow" unique_id=200000004]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("4_cat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CatsLabel" type="Label" parent="Root/SafeArea/Layout/Stats/CatsRow" unique_id=186393849]
+unique_name_in_owner = true
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(24.815, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.34, 0)
+offset_transform_scale = Vector2(1.525, 1.525)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+text = "5"
+
+[node name="DistanceRow" type="HBoxContainer" parent="Root/SafeArea/Layout/Stats" unique_id=200000005]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DistanceIcon" type="TextureRect" parent="Root/SafeArea/Layout/Stats/DistanceRow" unique_id=200000006]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.095, 0)
+offset_transform_visual_only = false
+texture = ExtResource("5_distance")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DistanceLabel" type="Label" parent="Root/SafeArea/Layout/Stats/DistanceRow" unique_id=650814798]
+unique_name_in_owner = true
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(24.815, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.34, 0)
+offset_transform_scale = Vector2(1.525, 1.525)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+text = "0"
+
+[node name="PauseButton" type="Button" parent="Root/SafeArea/Layout" unique_id=1169199501]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -401.0
+offset_top = -149.0
+offset_right = 122.0
+offset_bottom = 382.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.295, 0.295)
+offset_transform_visual_only = false
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+icon = ExtResource("2_pause")
+flat = true
+
+[node name="PausePanel" type="Control" parent="Root" unique_id=892649689]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="Root/PausePanel" unique_id=146270979]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05490196, 0.05490196, 0.05490196, 0.6392157)
+
+[node name="PauseMenuBg" type="TextureRect" parent="Root/PausePanel" unique_id=999999999]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -308.0
+offset_right = 447.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_pausemenu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Center" type="CenterContainer" parent="Root/PausePanel" unique_id=369217075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = 61.0
+offset_right = -6.0
+offset_bottom = 61.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="VBoxContainer" parent="Root/PausePanel/Center" unique_id=1472843797]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Root/PausePanel/Center/Panel" unique_id=422338496]
+custom_minimum_size = Vector2(0, 110.48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54901963, 0.35686275, 0.21176471, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 70
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/PausePanel/Center/Panel" unique_id=1997389358]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 82.955)
+layout_mode = 2
+offset_transform_position = Vector2(0, 9.095)
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 40
+text = "Resume"
+flat = true
+
+[node name="QuitButton" type="Button" parent="Root/PausePanel/Center/Panel" unique_id=929376883]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 93.8)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 40
+text = "Quit to Menu"
+flat = true
